@@ -1,6 +1,6 @@
 # De la alerta al informe
 
-Hilo conductor de la respuesta a incidentes: de la preparación al cierre, y qué evidencia conviene guardar (alto nivel).
+Hilo conductor de la respuesta a incidentes: de la preparación al cierre, y qué evidencia conviene guardar (alto nivel). Linux y Windows.
 
 > [!NOTE]
 > Marco de proceso defensivo. No describe técnicas ofensivas ni explotación. Adapta roles y escalado a tu organización.
@@ -38,12 +38,20 @@ flowchart LR
 | Fuentes de log consultadas | Trazabilidad |
 | Estado de backups / restore | Recuperación verificable |
 
+### Dónde mirar logs
+
+| Plataforma | Fuentes típicas |
+|------------|-----------------|
+| **Linux** | `journalctl`, `/var/log` (auth, syslog…) |
+| **Windows** | Visor de eventos (`eventvwr.msc`): **System**, **Security**, **Application**; `Get-WinEvent` |
+
 No alteres originales si hay investigación: copia, anota y calcula huellas cuando tu procedimiento lo pida.
 
 ## Chuletas relacionadas
 
 - [Respuesta a incidentes](https://github.com/P3M-ACTF/Biblioteca/blob/main/Ciberseguridad/chuletas/respuesta-incidentes.md)
 - [Logs clásicos](https://github.com/P3M-ACTF/Biblioteca/blob/main/Sistemas%20Operativos/chuletas/logs-clasicos.md)
+- [Windows: servicios y eventos](https://github.com/P3M-ACTF/Biblioteca/blob/dev/Sistemas%20Operativos/chuletas/windows-servicios-eventos.md)
 - [Copias de seguridad](https://github.com/P3M-ACTF/Biblioteca/blob/main/Ciberseguridad/chuletas/copias-seguridad.md)
 
 [← Home](Home)

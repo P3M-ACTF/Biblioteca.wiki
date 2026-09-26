@@ -1,11 +1,11 @@
 # Arranque y servicios
 
-Flujo mental desde el boot hasta el journal: qué arranca, quién lo gestiona y dónde mirar cuando falla.
+Flujo mental desde el boot hasta los logs: Linux (systemd/journal) y paralelo en Windows (SCM / Event Viewer).
 
 > [!NOTE]
 > Esta guía enlaza chuletas del repo. No sustituye el manual de tu distro ni procedimientos de recuperación de bootloader.
 
-## Flujo
+## Flujo Linux
 
 ```mermaid
 flowchart TD
@@ -17,27 +17,50 @@ flowchart TD
   F --> G[Consulta: journalctl / systemctl]
 ```
 
-## Lectura del diagrama
-
 1. **Firmware / bootloader** — carga el kernel.  
 2. **Kernel + initramfs** — monta lo esencial y entrega el control a PID 1.  
-3. **systemd** — resuelve el target por defecto y arranca unidades según dependencias.  
-4. **Units** — servicios, sockets, timers, etc.  
-5. **journald** — recoge stdout/stderr y mensajes estructurados; se consulta con `journalctl`.
+3. **systemd** — resuelve el target por defecto y arranca unidades.  
+4. **Units** — servicios, sockets, timers.  
+5. **journald** — consulta con `journalctl`.
 
-## Qué mirar si algo no sube
-
-| Pregunta | Herramienta |
-|----------|-------------|
+| Pregunta (Linux) | Herramienta |
+|------------------|-------------|
 | ¿Falló alguna unit? | `systemctl --failed` |
 | ¿Estado de un servicio? | `systemctl status nombre` |
-| ¿Logs del arranque actual? | `journalctl -b` / `-u nombre` |
-| ¿Proceso vivo pero raro? | `ps` / señales (chuleta de procesos) |
+| ¿Logs del arranque? | `journalctl -b` / `-u nombre` |
+
+## Paralelo Windows
+
+```mermaid
+flowchart TD
+  W1[Firmware / bootmgr] --> W2[Kernel NT + servicios SCM]
+  W2 --> W3[Tipo de inicio Automatic / Manual / Disabled]
+  W3 --> W4[Dependencias del servicio]
+  W4 --> W5{¿Arranca?}
+  W5 -->|No| W6[System log / Service Control Manager]
+  W5 -->|Sí| W7[Get-Service / services.msc]
+  W6 --> W8[Recuperación: reinicio / programa / ninguna]
+```
+
+| Concepto Windows | Dónde mirarlo |
+|------------------|---------------|
+| Tipo de inicio | Automatic / Automatic (Delayed) / Manual / Disabled |
+| Estado | `Get-Service` / `services.msc` |
+| Dependencias | pestaña Dependencias en `services.msc` |
+| Recuperación | pestaña Recovery (reiniciar servicio, etc.) |
+| Si no arranca | Visor de eventos → **System** (origen Service Control Manager) |
+
+```powershell
+Get-Service -Name nombre
+Get-Service nombre | Format-List *
+Get-WinEvent -FilterHashtable @{ LogName='System'; ProviderName='Service Control Manager' } -MaxEvents 20
+```
 
 ## Chuletas relacionadas
 
 - [systemd / journalctl](https://github.com/P3M-ACTF/Biblioteca/blob/main/Sistemas%20Operativos/chuletas/systemd-journalctl.md)
 - [Procesos y señales](https://github.com/P3M-ACTF/Biblioteca/blob/main/Sistemas%20Operativos/chuletas/procesos-senales.md)
 - [Logs clásicos](https://github.com/P3M-ACTF/Biblioteca/blob/main/Sistemas%20Operativos/chuletas/logs-clasicos.md)
+- [Windows: servicios y eventos](https://github.com/P3M-ACTF/Biblioteca/blob/dev/Sistemas%20Operativos/chuletas/windows-servicios-eventos.md)
 
 [← Home](Home)
