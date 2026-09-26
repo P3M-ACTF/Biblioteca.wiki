@@ -9,12 +9,19 @@ Flujo mental desde el boot hasta los logs: Linux (systemd/journal) y paralelo en
 
 ```mermaid
 flowchart TD
-  A[Firmware / bootloader] --> B[Kernel + initramfs]
-  B --> C[PID 1: systemd]
-  C --> D[Targets y dependencias]
-  D --> E[Units: service / socket / timer]
-  E --> F[journald]
-  F --> G[Consulta: journalctl / systemctl]
+  A[Firmware / bootloader]
+  B[Kernel + initramfs]
+  C[PID 1: systemd]
+  D[Targets y dependencias]
+  E[Units: service / socket / timer]
+  F[journald]
+  G[Consulta: journalctl / systemctl]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+  F --> G
 ```
 
 1. **Firmware / bootloader** — carga el kernel.  
@@ -33,13 +40,21 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  W1[Firmware / bootmgr] --> W2[Kernel NT + servicios SCM]
-  W2 --> W3[Tipo de inicio Automatic / Manual / Disabled]
-  W3 --> W4[Dependencias del servicio]
-  W4 --> W5{¿Arranca?}
-  W5 -->|No| W6[System log / Service Control Manager]
-  W5 -->|Sí| W7[Get-Service / services.msc]
-  W6 --> W8[Recuperación: reinicio / programa / ninguna]
+  W1[Firmware / bootmgr]
+  W2[Kernel NT + servicios SCM]
+  W3[Tipo de inicio Automatic / Manual / Disabled]
+  W4[Dependencias del servicio]
+  W5{¿Arranca?}
+  W6[System log / Service Control Manager]
+  W7[Get-Service / services.msc]
+  W8[Recuperación: reinicio / programa / ninguna]
+  W1 --> W2
+  W2 --> W3
+  W3 --> W4
+  W4 --> W5
+  W5 -->|No| W6
+  W5 -->|Sí| W7
+  W6 --> W8
 ```
 
 | Concepto Windows | Dónde mirarlo |

@@ -6,19 +6,25 @@ Cómo se relacionan certificado hoja, intermedias, CA raíz y el handshake. Comp
 
 ```mermaid
 flowchart LR
-  C[Cliente] -->|ClientHello + SNI| S[Servidor]
+  C[Cliente]
+  S[Servidor]
+  V{¿Cadena ancla en raíz de confianza?}
+  K[Claves de sesión / AEAD]
+  X[Error: untrusted / incomplete chain]
+  A[Tráfico de aplicación cifrado]
+  C -->|ClientHello + SNI| S
   S -->|ServerHello + Certificate| C
-  C --> V{¿Cadena ancla en raíz de confianza?}
-  V -->|Sí| K[Claves de sesión / AEAD]
-  V -->|No| X[Error: untrusted / incomplete chain]
-  K --> A[Tráfico de aplicación cifrado]
+  C --> V
+  V -->|Sí| K
+  V -->|No| X
+  K --> A
 ```
 
 ```mermaid
 flowchart TB
-  LEAF[Certificado hoja<br/>SAN = hostname]
-  INT[Intermedia(s)]
-  ROOT[CA raíz<br/>almacén del cliente]
+  LEAF["Certificado hoja<br>SAN = hostname"]
+  INT["Intermedia(s)"]
+  ROOT["CA raíz<br>almacén del cliente"]
   LEAF -->|firmado por| INT
   INT -->|firmado por| ROOT
 ```

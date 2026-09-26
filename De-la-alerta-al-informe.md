@@ -9,11 +9,17 @@ Hilo conductor de la respuesta a incidentes: de la preparaciÃ³n al cierre, y quÃ
 
 ```mermaid
 flowchart LR
-  P[Preparar] --> D[Detectar e identificar]
-  D --> C[Contener]
-  C --> E[Erradicar]
-  E --> R[Recuperar]
-  R --> L[Lecciones aprendidas]
+  P[Preparar]
+  D[Detectar e identificar]
+  C[Contener]
+  E[Erradicar]
+  R[Recuperar]
+  L[Lecciones aprendidas]
+  P --> D
+  D --> C
+  C --> E
+  E --> R
+  R --> L
   L -.-> P
 ```
 
