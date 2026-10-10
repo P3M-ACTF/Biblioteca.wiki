@@ -11,7 +11,7 @@ Orden de lectura para diagnóstico y conceptos de red. El núcleo vale para **Li
 ## Semana 2 — DNS y diagnóstico (Linux + Windows)
 
 1. [DNS](https://github.com/P3M-ACTF/Biblioteca/blob/main/Redes/chuletas/dns.md)  
-2. [Diagnóstico](https://github.com/P3M-ACTF/Biblioteca/blob/dev/Redes/chuletas/diagnostico.md) — incluye `Get-NetIPAddress`, `Resolve-DnsName`, `Test-NetConnection`  
+2. [Diagnóstico](https://github.com/P3M-ACTF/Biblioteca/blob/main/Redes/chuletas/diagnostico.md) — incluye `Get-NetIPAddress`, `Resolve-DnsName`, `Test-NetConnection`  
 3. Práctica: mismo orden enlace → IP → DNS → puerto/app en la plataforma que uses
 
 ## Semana 3 — HTTP y borde

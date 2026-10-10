@@ -53,11 +53,18 @@ flowchart LR
 
 No alteres originales si hay investigación: copia, anota y calcula huellas cuando tu procedimiento lo pida.
 
+### Que la evidencia exista cuando la necesites
+
+Dos piezas del repositorio deciden si en el momento del incidente hay algo que leer:
+
+- [Journal persistente](https://github.com/P3M-ACTF/Biblioteca/blob/main/Sistemas%20Operativos/notas/journal-persistente.md): sin `Storage=persistent`, el journal de Linux se pierde al reiniciar y la fase de detección se queda sin línea temporal.
+- [Runbook: servicio no arranca](https://github.com/P3M-ACTF/Biblioteca/blob/main/Sistemas%20Operativos/runbooks/servicio-no-arranca.md): el mismo procedimiento que usas para un fallo normal sirve para documentar qué unidad cayó, cuándo y con qué error, antes de tocar nada.
+
 ## Chuletas relacionadas
 
 - [Respuesta a incidentes](https://github.com/P3M-ACTF/Biblioteca/blob/main/Ciberseguridad/chuletas/respuesta-incidentes.md)
 - [Logs clásicos](https://github.com/P3M-ACTF/Biblioteca/blob/main/Sistemas%20Operativos/chuletas/logs-clasicos.md)
-- [Windows: servicios y eventos](https://github.com/P3M-ACTF/Biblioteca/blob/dev/Sistemas%20Operativos/chuletas/windows-servicios-eventos.md)
+- [Windows: servicios y eventos](https://github.com/P3M-ACTF/Biblioteca/blob/main/Sistemas%20Operativos/chuletas/windows-servicios-eventos.md)
 - [Copias de seguridad](https://github.com/P3M-ACTF/Biblioteca/blob/main/Ciberseguridad/chuletas/copias-seguridad.md)
 
 [← Home](Home)
