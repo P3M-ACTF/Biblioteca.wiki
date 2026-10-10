@@ -11,6 +11,9 @@
 - [Cadena de confianza TLS](Cadena-de-confianza-TLS)
 - [Dónde mira un admin cuando algo falla](Donde-mira-un-admin-cuando-algo-falla)
 - [Trabajo con Git en Biblioteca](Trabajo-con-Git-en-Biblioteca)
+- [Inicio de sesión en un dominio](Inicio-de-sesion-en-un-dominio)
+- [Capas de cortafuegos en la empresa](Capas-de-firewall-en-la-empresa)
+- [Qué pasa cuando ejecutas sudo](Que-pasa-cuando-ejecutas-sudo)
 
 **Itinerarios**
 

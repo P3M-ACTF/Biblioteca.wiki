@@ -31,6 +31,9 @@ Guías narrativas de la [Biblioteca](https://github.com/P3M-ACTF/Biblioteca) (Si
 5. [Cadena de confianza TLS](Cadena-de-confianza-TLS) — certificado, CA, handshake  
 6. [Dónde mira un admin cuando algo falla](Donde-mira-un-admin-cuando-algo-falla) — del síntoma al runbook o la chuleta  
 7. [Trabajo con Git en Biblioteca](Trabajo-con-Git-en-Biblioteca) — ramas `main` y `dev`, autoría y merge  
+8. [Inicio de sesión en un dominio](Inicio-de-sesion-en-un-dominio) — del DNS al ticket y a la directiva  
+9. [Capas de cortafuegos en la empresa](Capas-de-firewall-en-la-empresa) — perímetro, VLAN y host  
+10. [Qué pasa cuando ejecutas sudo](Que-pasa-cuando-ejecutas-sudo) — PAM, sudoers y el registro  
 
 ## Itinerarios y glosario
 

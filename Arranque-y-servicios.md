@@ -24,11 +24,15 @@ flowchart TD
   F --> G
 ```
 
-1. **Firmware / bootloader** — carga el kernel.  
-2. **Kernel + initramfs** — monta lo esencial y entrega el control a PID 1.  
-3. **systemd** — resuelve el target por defecto y arranca unidades.  
-4. **Units** — servicios, sockets, timers.  
-5. **journald** — consulta con `journalctl`.
+1. **Firmware y cargador.** La máquina elige un disco y el cargador elige un kernel. Cuando el fallo está aquí, el sistema no llega a mostrar el arranque de los servicios: la pantalla se queda en el firmware o en el menú del cargador. Se diagnostica por consola, no por SSH.
+
+2. **Kernel e initramfs.** El kernel carga los controladores mínimos y monta el sistema de ficheros raíz. Un disco que no aparece, un volumen cifrado sin desbloquear o un sistema de ficheros dañado se quedan en este paso. El equipo «arranca» y no llega a la pantalla de login.
+
+3. **systemd como PID 1.** A partir de aquí hay un sistema. systemd arranca el target por defecto (`multi-user` o `graphical`) y, con él, todo lo que ese target pide. Un servicio que falla no para el arranque salvo que algo lo declare como requisito estricto: la máquina llega arriba con ese servicio en `failed`, que es lo que `systemctl --failed` enseña.
+
+4. **Unidades.** Cada servicio, montaje, socket o temporizador es una unidad con su propio resultado. El fallo de una no explica el de otra salvo que haya una dependencia entre ellas: cuando una unidad dice `Dependency failed`, el problema está en la dependencia, no en ella.
+
+5. **journald.** Todo lo anterior deja rastro en el journal, incluido el del arranque anterior si el journal es persistente. Sin eso, un reinicio borra la explicación de por qué se reinició. `journalctl -b` es este arranque; `journalctl -b -1` es el previo.
 
 | Pregunta (Linux) | Herramienta |
 |------------------|-------------|
@@ -64,6 +68,10 @@ flowchart TD
 | Dependencias | pestaña Dependencias en `services.msc` |
 | Recuperación | pestaña Recovery (reiniciar servicio, etc.) |
 | Si no arranca | Visor de eventos → **System** (origen Service Control Manager) |
+
+El paralelo con Linux es bastante directo, y conviene tenerlo en la cabeza porque el trabajo real salta de uno a otro. El tipo de inicio es el equivalente de `enable` y `disable`: automático arranca con la máquina, manual solo si alguien lo pide, deshabilitado no arranca. El estado es el equivalente de `is-active`. Las dependencias se consultan en la pestaña del servicio en lugar de en la unidad. Y el registro de Sistema con origen «Service Control Manager» cumple el papel del journal de esa unidad: dice a qué hora se intentó arrancar y con qué error.
+
+La diferencia que más confunde es la recuperación. Windows puede estar configurado para reiniciar un servicio cuando muere, y lo hará en silencio varias veces antes de rendirse. Si solo miras el estado actual, lo ves en ejecución y no ves que lleva la mañana cayéndose. El registro de Sistema tiene cada reinicio; merece la misma mirada que `journalctl -u` en Linux.
 
 ```powershell
 Get-Service -Name nombre
